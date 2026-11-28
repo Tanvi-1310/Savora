@@ -33,54 +33,52 @@ const galleryImages = [
 
 function Gallery() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 sm:py-24 bg-[#241811] text-[#F5F0E5]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs uppercase tracking-[0.26em] text-[#D99A32] font-semibold">
+            Atmosphere
+          </p>
 
-      <div className="max-w-7xl mx-auto px-6">
-
-        <div className="text-center mb-14">
-
-          <h2 className="text-4xl font-bold">
+          <h2 className="font-serif text-4xl sm:text-5xl font-medium mt-3">
             Experience Savora
           </h2>
 
-          <p className="mt-4 text-gray-500">
-            Discover our elegant ambience, signature dishes,
-            and unforgettable dining experience.
+          <p className="mt-4 text-sm sm:text-base text-[#F5F0E5]/75 leading-relaxed">
+            Discover our warm dining room, signature plates, and evening
+            hospitality before your visit.
           </p>
-
         </div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {galleryImages.map((item) => (
-
-            <div
+            <figure
               key={item.title}
-              className="group overflow-hidden rounded-2xl shadow-md"
+              className="group relative overflow-hidden rounded-2xl border border-[#A3937D]/25 bg-[#1A110B] shadow-lg"
             >
-
-              <img
-                src={item.image}
-                alt={item.title}
-                className="h-72 w-full object-cover transition duration-500 group-hover:scale-110"
-              />
-
-              <div className="bg-white p-5">
-
-                <h3 className="font-semibold text-lg">
-                  {item.title}
-                </h3>
-
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
+                />
               </div>
 
-            </div>
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#1A110B]/90 via-transparent to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
 
+              <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                <span className="font-serif text-xl font-medium text-[#F5F0E5]">
+                  {item.title}
+                </span>
+              </figcaption>
+            </figure>
           ))}
-
         </div>
-
       </div>
-
     </section>
   );
 }

@@ -1,40 +1,40 @@
-const categories = [
-  "All",
-  "Indian",
-  "Chinese",
-  "Italian",
-  "Desserts",
-  "Drinks",
-];
-
-interface Props {
+interface MenuCategoriesProps {
+  categories: string[];
   selected: string;
   setSelected: (category: string) => void;
 }
 
 function MenuCategories({
+  categories,
   selected,
   setSelected,
-}: Props) {
+}: MenuCategoriesProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-4 py-6">
+    <div
+      role="tablist"
+      aria-label="Menu categories"
+      className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap"
+    >
+      {categories.map((category) => {
+        const isActive = selected === category;
 
-      {categories.map((category) => (
-
-        <button
-          key={category}
-          onClick={() => setSelected(category)}
-          className={`rounded-full px-6 py-2 transition ${
-            selected === category
-              ? "bg-orange-500 text-white"
-              : "border hover:bg-orange-500 hover:text-white"
-          }`}
-        >
-          {category}
-        </button>
-
-      ))}
-
+        return (
+          <button
+            key={category}
+            type="button"
+            role="tab"
+            aria-selected={isActive}
+            onClick={() => setSelected(category)}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] font-semibold border transition-all duration-200 ${
+              isActive
+                ? "bg-[#241811] text-[#F5F0E5] border-[#241811]"
+                : "bg-transparent text-[#241811]/70 border-transparent hover:border-[#A3937D]/40 hover:text-[#241811]"
+            }`}
+          >
+            {category}
+          </button>
+        );
+      })}
     </div>
   );
 }

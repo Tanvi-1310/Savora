@@ -1,12 +1,25 @@
-function Logo() {
-  return (
-    <div className="flex items-center gap-2 cursor-pointer">
-      <span className="text-3xl">🍽️</span>
+import { Link } from "react-router-dom";
+import { UtensilsCrossed } from "lucide-react";
 
-      <h1 className="text-2xl font-bold text-orange-600">
+interface LogoProps {
+  tone?: "light" | "dark";
+}
+
+function Logo({ tone = "light" }: LogoProps) {
+  const textColor = tone === "light" ? "text-[#F5F0E5]" : "text-[#241811]";
+
+  return (
+    <Link to="/" className="inline-flex items-center gap-3 group">
+      <span className="w-9 h-9 rounded-full border border-[#D99A32]/60 bg-[#D99A32]/15 flex items-center justify-center text-[#D99A32] transition-colors group-hover:bg-[#D99A32] group-hover:text-[#241811]">
+        <UtensilsCrossed size={17} />
+      </span>
+
+      <span
+        className={`font-serif text-2xl sm:text-[1.7rem] font-semibold tracking-wide ${textColor}`}
+      >
         Savora
-      </h1>
-    </div>
+      </span>
+    </Link>
   );
 }
 

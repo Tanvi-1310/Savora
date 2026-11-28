@@ -1,30 +1,35 @@
-import type { ReactNode } from "react";
+import { useState } from "react";
+import { Outlet } from "react-router-dom";
 
 import Sidebar from "../components/admin/Sidebar";
 import Topbar from "../components/admin/Topbar";
 
-interface Props {
-  children: ReactNode;
-}
+function AdminLayout() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
-function AdminLayout({ children }: Props) {
   return (
-    <div className="flex">
+    <div className="h-screen bg-gray-50 overflow-hidden">
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
+      />
 
-      <Sidebar />
+      <div
+        className={`h-screen overflow-y-auto overflow-x-hidden transition-[padding] duration-200 ease-in-out ${
+          isSidebarCollapsed ? "lg:pl-[76px]" : "lg:pl-64"
+        }`}
+      >
+        <div className="min-h-full flex flex-col min-w-0">
+          <Topbar onMenuClick={() => setIsSidebarOpen(true)} />
 
-      <div className="flex-1">
-
-        <Topbar />
-
-        <main className="p-8 bg-gray-100 min-h-screen">
-
-          {children}
-
-        </main>
-
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 min-w-0">
+            <Outlet />
+          </main>
+        </div>
       </div>
-
     </div>
   );
 }

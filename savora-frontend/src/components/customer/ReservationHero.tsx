@@ -1,52 +1,44 @@
+import { ArrowDown } from "lucide-react";
+
 function ReservationHero() {
   return (
-    <section className="relative h-[70vh] w-full">
-      {/* Background Image */}
-      <img
-        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600"
-        alt="Restaurant"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+    <section className="relative min-h-[56vh] flex items-center justify-center bg-[#241811] text-[#F5F0E5] overflow-hidden py-20 sm:py-24 border-b border-[#A3937D]/20">
+      {/* Dining Room Background Photography */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600"
+          alt="Warm candlelit dining room at Savora"
+          className="h-full w-full object-cover object-center opacity-45"
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#1A110B]/90 via-[#241811]/82 to-[#1A110B]/95"
+          aria-hidden="true"
+        />
+      </div>
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+      {/* Editorial Content */}
+      <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center">
+        <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#D99A32] font-semibold">
+          Table Reservations · MG Road, Mumbai
+        </p>
 
-      {/* Content */}
-      <div className="relative z-10 flex h-full items-center justify-center">
-        <div className="max-w-4xl px-6 text-center text-white">
-          <h1 className="mb-6 text-5xl font-bold md:text-6xl">
-            Reserve Your Table
-          </h1>
+        <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.06] tracking-tight text-[#F5F0E5] mt-3">
+          Reserve Your <span className="italic text-[#D99A32]">Table</span>
+        </h1>
 
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-gray-200">
-            Enjoy a memorable dining experience with handcrafted dishes,
-            elegant ambience, and exceptional hospitality.
-          </p>
+        <p className="mx-auto mt-5 max-w-xl text-sm sm:text-base text-[#F5F0E5]/80 leading-relaxed">
+          Join us for an unhurried evening of regional spices, handcrafted
+          courses, and attentive hospitality in the heart of Mumbai.
+        </p>
 
+        <div className="mt-8">
           <a
             href="#reservation-form"
-            className="rounded-xl bg-orange-500 px-8 py-4 text-lg font-semibold transition hover:bg-orange-600"
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#D99A32] px-8 py-3.5 text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold text-[#241811] hover:bg-[#C28624] transition-colors shadow-md"
           >
-            Book a Table
+            <span>Book a Table</span>
+            <ArrowDown size={16} />
           </a>
-
-          {/* Stats */}
-          <div className="mt-16 grid grid-cols-3 gap-6">
-            <div>
-              <h2 className="text-3xl font-bold">⭐ 4.9</h2>
-              <p className="text-gray-300">Guest Rating</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold">5000+</h2>
-              <p className="text-gray-300">Happy Guests</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold">10+</h2>
-              <p className="text-gray-300">Years Experience</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

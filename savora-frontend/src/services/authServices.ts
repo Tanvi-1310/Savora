@@ -1,21 +1,24 @@
 import api from "./api";
-import type { LoginRequest } from "../types/auth";
+import type {
+  AuthResponse,
+  LoginRequest,
+  RegisterRequest,
+  User,
+} from "../types/auth";
 
-export interface RegisterRequest {
-  name: string;
-  email: string;
-  password: string;
-  role?: "admin" | "customer" | "kitchen";
-}
+export type { RegisterRequest };
 
-export async function login(data: LoginRequest) {
-  const response = await api.post("/auth/login", data);
-
+export async function login(data: LoginRequest): Promise<AuthResponse> {
+  const response = await api.post<AuthResponse>("/auth/login", data);
   return response.data;
 }
 
-export async function register(data: RegisterRequest) {
-  const response = await api.post("/auth/register", data);
+export async function register(data: RegisterRequest): Promise<AuthResponse> {
+  const response = await api.post<AuthResponse>("/auth/register", data);
+  return response.data;
+}
 
+export async function getCurrentUser(): Promise<User> {
+  const response = await api.get<User>("/auth/me");
   return response.data;
 }

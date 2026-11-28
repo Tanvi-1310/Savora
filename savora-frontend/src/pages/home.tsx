@@ -2,23 +2,20 @@ import Navbar from "../components/layout/Navbar";
 import Hero from "../components/home/hero";
 import Features from "../components/home/Features";
 import PopularDishes from "../components/home/PopularDishes";
-import WhyChooseUs from "../components/home/us";
 import DashboardPreview from "../components/home/DashboardPreview";
-import Pricing from "../components/home/Price";
-import CTA from "../components/home/cta";
 
 function Home() {
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-[#F5F0E5] text-[#241811] overflow-x-hidden">
       <Navbar />
-      <Hero />
-      <Features />
-      <PopularDishes />
-      <WhyChooseUs />
-      <DashboardPreview />
-      <Pricing />
-      <CTA />
-    </>
+
+      <main className="flex-1">
+        <Hero />
+        <Features />
+        <PopularDishes />
+        <DashboardPreview />
+      </main>
+    </div>
   );
 }
 

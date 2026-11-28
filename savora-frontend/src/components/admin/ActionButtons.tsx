@@ -1,27 +1,34 @@
 import { Pencil, Trash2 } from "lucide-react";
 
-interface Props {
+interface ActionButtonsProps {
   onEdit: () => void;
   onDelete: () => void;
+  dishName?: string;
 }
 
-function ActionButtons({ onEdit, onDelete }: Props) {
+function ActionButtons({ onEdit, onDelete, dishName }: ActionButtonsProps) {
+  const target = dishName ?? "dish";
+
   return (
-    <div className="flex gap-3">
+    <div className="inline-flex items-center justify-end gap-1.5">
       <button
-        aria-label="Edit dish"
+        type="button"
+        aria-label={`Edit ${target}`}
+        title={`Edit ${target}`}
         onClick={onEdit}
-        className="text-blue-600 hover:text-blue-800"
+        className="p-2 rounded-lg text-[#241811]/75 hover:text-[#241811] hover:bg-[#F5F0E5] transition-colors"
       >
-        <Pencil size={18} />
+        <Pencil size={16} />
       </button>
 
       <button
-        aria-label="Delete dish"
+        type="button"
+        aria-label={`Delete ${target}`}
+        title={`Delete ${target}`}
         onClick={onDelete}
-        className="text-red-600 hover:text-red-800"
+        className="p-2 rounded-lg text-[#A3937D] hover:text-red-700 hover:bg-red-50 transition-colors"
       >
-        <Trash2 size={18} />
+        <Trash2 size={16} />
       </button>
     </div>
   );
