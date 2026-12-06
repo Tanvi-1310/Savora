@@ -3,6 +3,7 @@ import Hero from "../components/home/hero";
 import Features from "../components/home/Features";
 import PopularDishes from "../components/home/PopularDishes";
 import DashboardPreview from "../components/home/DashboardPreview";
+import Location from "../components/customer/Location";
 
 function Home() {
   return (
@@ -14,6 +15,7 @@ function Home() {
         <Features />
         <PopularDishes />
         <DashboardPreview />
+        <Location />
       </main>
     </div>
   );

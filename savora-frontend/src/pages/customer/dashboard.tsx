@@ -63,30 +63,28 @@ function Dashboard() {
     <div className="min-h-screen bg-[#FAF7F0] bg-scallop-pattern text-[#241811] font-sans">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <p className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D99A32]">
+          MY ACCOUNT / OVERVIEW
+        </p>
+
         {/* Account Welcome / Editorial Header */}
-        <section className="rounded-3xl border border-[#A3937D]/25 bg-[#F5F0E5]/95 p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div className="space-y-3">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-full border border-[#D99A32]/40 bg-[#D99A32]/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#241811]">
+        <section className="rounded-3xl border border-[#A3937D]/25 bg-[#F5F0E5]/95 p-5 shadow-sm sm:p-7">
+          <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center rounded-full border border-[#D99A32]/40 bg-[#D99A32]/15 px-3 py-0.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#241811]">
                   {displayRole} Account
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A5A68C]/45 bg-[#A5A68C]/20 px-3 py-1 text-xs font-medium text-[#241811]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#A5A68C]/45 bg-[#A5A68C]/20 px-3 py-0.5 text-[11px] font-medium text-[#241811]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#6F7356]" />
                   Session &amp; Demo Overview
                 </span>
               </div>
 
-              <div>
-                <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#241811] sm:text-4xl">
-                  Welcome back, {displayName}.
-                </h1>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#241811]/75 sm:text-base">
-                  Review your current dining bag, track active and recent orders,
-                  and jump straight into Savora&apos;s menu whenever you&apos;re ready.
-                </p>
-              </div>
+              <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-[#241811] sm:text-4xl lg:text-[2.375rem]">
+                Welcome back, {displayName}.
+              </h1>
             </div>
 
             <div className="flex flex-col items-start gap-3 rounded-2xl border border-[#A3937D]/25 bg-[#FAF7F0] p-4 sm:min-w-[260px] md:items-end">
@@ -321,13 +319,10 @@ function Dashboard() {
 
           {/* Quick Actions */}
           <aside className="rounded-3xl border border-[#A3937D]/25 bg-[#F5F0E5]/95 p-6 shadow-sm lg:col-span-4">
-            <div className="border-b border-[#A3937D]/20 pb-4">
+            <div className="border-b border-[#A3937D]/20 pb-3.5">
               <h2 className="font-serif text-2xl font-semibold text-[#241811]">
                 Quick Actions
               </h2>
-              <p className="mt-0.5 text-xs text-[#241811]/70">
-                Jump directly to key Savora pages
-              </p>
             </div>
 
             <div className="mt-4 flex flex-col gap-3">

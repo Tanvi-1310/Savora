@@ -38,6 +38,35 @@ export function CustomerRouteGuard() {
   return <Outlet />;
 }
 
+export function AdminRouteGuard() {
+  const { isAuthenticated, isLoading, user } = useAuth();
+  const location = useLocation();
+
+  if (isLoading) {
+    return <AuthSessionLoader />;
+  }
+
+  if (!isAuthenticated || !user) {
+    return (
+      <Navigate
+        to="/login"
+        state={{ from: location.pathname }}
+        replace
+      />
+    );
+  }
+
+  if (user.role === "admin") {
+    return <Outlet />;
+  }
+
+  if (user.role === "customer") {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  return <Navigate to="/" replace />;
+}
+
 export function GuestAuthGuard() {
   const { isAuthenticated, isLoading, user } = useAuth();
   const location = useLocation();

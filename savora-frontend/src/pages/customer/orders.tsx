@@ -408,41 +408,28 @@ function Orders() {
       <Navbar />
 
       <main className="flex-1">
-        {/* Compact Editorial Header */}
-        <header className="bg-[#FAF7F0] text-[#241811] border-b border-[#A3937D]/25 py-8 sm:py-10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 text-center">
-            <p className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.34em] sm:tracking-[0.4em] font-medium text-[#A3937D]">
+        {/* Compact Account Editorial Header */}
+        <header className="bg-[#FAF7F0] text-[#241811] py-3.5 sm:py-4">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8">
+            <p className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold text-[#D99A32]">
               SAVORA / DINING HISTORY
             </p>
 
-            <h1 className="font-serif mt-3 text-4xl sm:text-5xl lg:text-[3.75rem] font-semibold tracking-tight text-[#241811] leading-none">
-              My Orders.
-            </h1>
+            <div className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h1 className="font-serif text-[1.625rem] sm:text-[1.875rem] lg:text-[2rem] font-semibold tracking-tight text-[#241811] leading-tight">
+                My Orders
+              </h1>
 
-            <div className="mt-3.5 inline-flex items-center justify-center gap-3 sm:gap-4">
-              <span
-                className="h-px w-7 sm:w-12 bg-[#D99A32]"
-                aria-hidden="true"
-              />
-              <p className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#241811]">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A3937D] sm:text-right">
                 SESSION &amp; SAMPLE ORDER LOG
-              </p>
-              <span
-                className="h-px w-7 sm:w-12 bg-[#D99A32]"
-                aria-hidden="true"
-              />
+              </span>
             </div>
-
-            <p className="mt-3 text-sm text-[#241811]/70 max-w-xl mx-auto">
-              Track demo orders placed during this session alongside sample
-              historical records. All order history stays in browser memory.
-            </p>
           </div>
         </header>
 
         <section
           aria-label="Customer order history"
-          className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12 space-y-6"
+          className="max-w-6xl mx-auto px-5 sm:px-8 py-7 sm:py-9 space-y-6"
         >
           {/* Reorder Notification Banner */}
           {reorderBanner && (

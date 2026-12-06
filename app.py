@@ -1,10 +1,13 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
-import sqlite3
-import jwt
+import click
 import datetime
+import getpass
+import jwt
 import os
+import re
+import sqlite3
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
@@ -12,7 +15,8 @@ CORS(app, origins=["http://localhost:5173", "http://127.0.0.1:5173"])
 # Secret key for JWT tokens
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "savora-secret-key-change-in-production")
 
-DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "savora.db")
+DEFAULT_DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "savora.db")
+DATABASE = os.environ.get("SAVORA_DB_PATH") or DEFAULT_DATABASE
 
 
 def get_db():
@@ -25,36 +29,97 @@ def get_db():
 def init_db():
     """Initialize the database with the users table."""
     conn = get_db()
-    conn.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
-            email TEXT UNIQUE NOT NULL,
-            password TEXT NOT NULL,
-            role TEXT NOT NULL DEFAULT 'customer'
-        )
-    """)
-    conn.commit()
-    conn.close()
+    try:
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password TEXT NOT NULL,
+                role TEXT NOT NULL DEFAULT 'customer'
+            )
+        """)
+        conn.commit()
+    finally:
+        conn.close()
 
 
 # Initialize database on startup
 init_db()
 
 
+@app.cli.command("seed-admin")
+@click.option("--name", required=True, help="Full name for the admin account.")
+@click.option("--email", required=True, help="Email address for the admin account.")
+def seed_admin(name: str, email: str):
+    """Create an admin account interactively via the Flask CLI."""
+    clean_name = name.strip()
+    clean_email = email.strip()
+
+    if len(clean_name) < 2:
+        click.echo("Error: Name must be at least 2 characters.", err=True)
+        raise SystemExit(1)
+
+    if not clean_email or not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", clean_email):
+        click.echo("Error: A valid email address is required.", err=True)
+        raise SystemExit(1)
+
+    password = getpass.getpass("Admin password (minimum 6 characters): ")
+    if not password:
+        click.echo("Error: Password is required.", err=True)
+        raise SystemExit(1)
+    if len(password) < 6:
+        click.echo("Error: Password must be at least 6 characters.", err=True)
+        raise SystemExit(1)
+
+    confirm_password = getpass.getpass("Confirm admin password: ")
+    if password != confirm_password:
+        click.echo("Error: Passwords do not match.", err=True)
+        raise SystemExit(1)
+
+    init_db()
+    conn = get_db()
+    try:
+        existing = conn.execute(
+            "SELECT id, role FROM users WHERE LOWER(email) = LOWER(?)",
+            (clean_email,),
+        ).fetchone()
+        if existing:
+            click.echo(
+                f"Notice: Account already exists for {clean_email} (role: {existing['role']}). No changes made.",
+                err=True,
+            )
+            raise SystemExit(1)
+
+        hashed_password = generate_password_hash(password)
+        cursor = conn.execute(
+            "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
+            (clean_name, clean_email, hashed_password, "admin"),
+        )
+        conn.commit()
+        click.echo(f"Admin account created successfully (id: {cursor.lastrowid}, email: {clean_email}).")
+    except sqlite3.IntegrityError:
+        click.echo(f"Notice: Account already exists for {clean_email}. No changes made.", err=True)
+        raise SystemExit(1)
+    finally:
+        conn.close()
+
+
 @app.route("/api/auth/register", methods=["POST"])
 def register():
-    """Register a new user."""
-    data = request.get_json()
+    """Register a new customer user."""
+    data = request.get_json(silent=True)
 
     # Validate required fields
-    if not data:
+    if not isinstance(data, dict) or not data:
         return jsonify({"detail": "Request body is required"}), 400
 
-    name = data.get("name", "").strip()
-    email = data.get("email", "").strip()
-    password = data.get("password", "")
-    role = data.get("role", "customer")
+    name = str(data.get("name") or "").strip()
+    email = str(data.get("email") or "").strip()
+    password = data.get("password") if isinstance(data.get("password"), str) else ""
+
+    # Public registration always creates a customer account regardless of client payload
+    role = "customer"
 
     if not name:
         return jsonify({"detail": "Name is required"}), 400
@@ -64,25 +129,27 @@ def register():
         return jsonify({"detail": "Password is required"}), 400
     if len(password) < 6:
         return jsonify({"detail": "Password must be at least 6 characters"}), 400
-    if role not in ("admin", "customer", "kitchen"):
-        return jsonify({"detail": "Invalid role"}), 400
 
-    # Check if email already exists
+    # Check if email already exists (case-insensitive)
     conn = get_db()
-    existing = conn.execute("SELECT id FROM users WHERE email = ?", (email,)).fetchone()
-    if existing:
-        conn.close()
-        return jsonify({"detail": "Email already registered"}), 409
+    try:
+        existing = conn.execute(
+            "SELECT id FROM users WHERE LOWER(email) = LOWER(?)",
+            (email,),
+        ).fetchone()
+        if existing:
+            return jsonify({"detail": "Email already registered"}), 409
 
-    # Hash password and insert user
-    hashed_password = generate_password_hash(password)
-    cursor = conn.execute(
-        "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-        (name, email, hashed_password, role),
-    )
-    conn.commit()
-    user_id = cursor.lastrowid
-    conn.close()
+        # Hash password and insert user
+        hashed_password = generate_password_hash(password)
+        cursor = conn.execute(
+            "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
+            (name, email, hashed_password, role),
+        )
+        conn.commit()
+        user_id = cursor.lastrowid
+    finally:
+        conn.close()
 
     # Generate token for the new user
     token = jwt.encode(

@@ -13,6 +13,7 @@ import Orders from "./pages/customer/orders";
 import Profile from "./pages/customer/Profile";
 import NotFound from "./pages/NotFound";
 import {
+  AdminRouteGuard,
   CustomerRouteGuard,
   GuestAuthGuard,
 } from "./components/auth/CustomerRouteGuards";
@@ -53,22 +54,24 @@ function App() {
           <Route path="/profile" element={<Profile />} />
         </Route>
 
-        {/* Graceful fallback when kitchen role redirects before a kitchen page exists */}
+        {/* Temporary safe fallback until dedicated kitchen pages exist */}
         <Route
           path="/kitchen/dashboard"
-          element={<Navigate to="/admin/orders" replace />}
+          element={<Navigate to="/" replace />}
         />
 
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<AdminDashboard />} />
-          <Route path="menu" element={<MenuManagement />} />
-          <Route path="orders" element={<AdminOrders />} />
-          <Route path="reservations" element={<AdminReservations />} />
-          <Route path="inventory" element={<AdminInventory />} />
-          <Route path="employees" element={<AdminEmployees />} />
-          <Route path="analytics" element={<AdminAnalytics />} />
-          <Route path="settings" element={<AdminSettings />} />
+        <Route element={<AdminRouteGuard />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="menu" element={<MenuManagement />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="reservations" element={<AdminReservations />} />
+            <Route path="inventory" element={<AdminInventory />} />
+            <Route path="employees" element={<AdminEmployees />} />
+            <Route path="analytics" element={<AdminAnalytics />} />
+            <Route path="settings" element={<AdminSettings />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Bell,
   ChevronDown,
   ExternalLink,
+  LogOut,
   Menu,
   Settings,
   User,
 } from "lucide-react";
 
 import { adminNavItems } from "../../constants/adminNavigation";
+import { useAuth } from "../../context/authContextObject";
 
 interface TopbarProps {
   onMenuClick: () => void;
@@ -45,6 +47,8 @@ const initialNotifications: NotificationItem[] = [
 
 function Topbar({ onMenuClick }: TopbarProps) {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [notifications, setNotifications] =
@@ -52,6 +56,20 @@ function Topbar({ onMenuClick }: TopbarProps) {
 
   const notificationsRef = useRef<HTMLDivElement>(null);
   const profileRef = useRef<HTMLDivElement>(null);
+
+  const displayName = user?.name?.trim() || "Savora Admin";
+  const displayEmail = user?.email?.trim() || "Administrator";
+  const displayRole = user?.role
+    ? `${user.role.charAt(0).toUpperCase()}${user.role.slice(1)}`
+    : "Admin";
+  const avatarInitial = displayName.charAt(0).toUpperCase() || "A";
+
+  const handleSignOut = () => {
+    setProfileOpen(false);
+    setNotificationsOpen(false);
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   const currentRoute = adminNavItems.find((item) =>
     pathname.startsWith(item.path)
@@ -185,14 +203,14 @@ function Topbar({ onMenuClick }: TopbarProps) {
             className="flex items-center gap-2.5 p-1.5 pr-2.5 rounded-xl hover:bg-gray-100 transition-colors"
           >
             <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white text-sm font-semibold">
-              A
+              {avatarInitial}
             </div>
             <div className="hidden md:block text-left">
-              <p className="text-sm font-medium text-gray-900 leading-none">
-                Admin
+              <p className="text-sm font-medium text-gray-900 leading-none truncate max-w-[140px]">
+                {displayName}
               </p>
               <p className="text-xs text-gray-500 mt-0.5 leading-none">
-                Manager
+                {displayRole}
               </p>
             </div>
             <ChevronDown size={16} className="hidden sm:block text-gray-400" />
@@ -201,15 +219,15 @@ function Topbar({ onMenuClick }: TopbarProps) {
           {profileOpen && (
             <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-gray-200 shadow-lg py-2 z-50">
               <div className="px-4 py-2.5 border-b border-gray-100 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
                   <User size={16} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-gray-900 truncate">
-                    Savora Admin
+                    {displayName}
                   </p>
                   <p className="text-xs text-gray-500 truncate">
-                    Restaurant Manager
+                    {displayEmail}
                   </p>
                 </div>
               </div>
@@ -231,6 +249,17 @@ function Topbar({ onMenuClick }: TopbarProps) {
                   <ExternalLink size={16} className="text-gray-400" />
                   <span>Customer Site</span>
                 </Link>
+              </div>
+
+              <div className="border-t border-gray-100 mt-1 pt-1">
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors text-left"
+                >
+                  <LogOut size={16} />
+                  <span>Sign Out</span>
+                </button>
               </div>
             </div>
           )}
